@@ -1,16 +1,16 @@
 import { useReducer } from 'react';
 
+const counterReducer = (initialState, action) => {
+  switch (action.type) {
+    case 'increment':
+      return initialState + 1;
+    case 'decrement':
+      return initialState - 1;
+    default:
+      return 0;
+  }
+};
 function App() {
-  const counterReducer = (initialState, action) => {
-    switch (action.type) {
-      case 'increment':
-        return initialState + 1;
-      case 'decrement':
-        return initialState - 1;
-      default:
-        return 0;
-    }
-  };
 
   const [updatedCounter, counterDispatch] = useReducer(counterReducer, 0);
 
